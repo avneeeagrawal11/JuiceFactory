@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juice Factory® - Gondia | Fresh. Pure. Alive.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a5c2a;
+    --green-light: #2d8a42;
+    --lime: #7ec828;
+    --orange: #f97316;
+    --yellow: #fbbf24;
+    --cream: #fdf8f0;
+    --dark: #0f1a0f;
+    --text: #1c2b1c;
+    --muted: #5a7a5a;
+    --white: #ffffff;
+    --card-bg: rgba(255,255,255,0.92);
+    --glass: rgba(255,255,255,0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.4;
+  }
+
+  /* ====== NAVBAR ====== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 16px 5%; display: flex; align-items: center; justify-content: space-between;
+    background: rgba(15,26,15,0.95); backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(126,200,40,0.2); transition: all 0.3s;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--white); letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--lime); }
+  .nav-logo sup { font-size: 0.6rem; color: var(--lime); vertical-align: super; }
+  .nav-links { display: flex; gap: 30px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; transition: color 0.2s; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--lime); transition: width 0.3s; }
+  .nav-links a:hover { color: var(--lime); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-cta { background: var(--lime); color: var(--dark) !important; padding: 10px 22px; border-radius: 100px; font-weight: 600 !important; transition: background 0.2s, transform 0.2s !important; text-decoration: none; font-size: 0.85rem; }
+  .nav-cta:hover { background: var(--yellow) !important; transform: scale(1.05); }
+  .nav-cta::after { display: none !important; }
+  
+  /* Cart icon in nav */
+  .cart-nav-btn {
+    position: relative; background: rgba(126,200,40,0.15); border: 1px solid rgba(126,200,40,0.3);
+    color: white; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; cursor: pointer; font-size: 1.2rem; transition: all 0.3s;
+  }
+  .cart-nav-btn:hover { background: rgba(126,200,40,0.3); transform: scale(1.1); }
+  .cart-badge {
+    position: absolute; top: -4px; right: -4px; background: var(--orange);
+    color: white; font-size: 0.65rem; font-weight: 700; width: 18px; height: 18px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    display: none;
+  }
+  
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+  .hamburger span { width: 26px; height: 2px; background: white; border-radius: 2px; transition: all 0.3s; }
+
+  /* ====== HERO ====== */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a1a0a 0%, #0f2a0f 40%, #1a3a1a 70%, #0f1a0f 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding-top: 80px;
+  }
+  .hero-orbs { position: absolute; inset: 0; pointer-events: none; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(80px); animation: orbFloat 8s ease-in-out infinite; }
+  .orb-1 { width: 500px; height: 500px; background: rgba(126,200,40,0.12); top: -100px; right: -100px; }
+  .orb-2 { width: 400px; height: 400px; background: rgba(249,115,22,0.1); bottom: -100px; left: -100px; animation-delay: 3s; }
+  .orb-3 { width: 300px; height: 300px; background: rgba(251,191,36,0.08); top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 6s; }
+  @keyframes orbFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.1); } }
+  
+  .floating-fruits { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .fruit { position: absolute; font-size: 2.5rem; animation: fruitFloat linear infinite; opacity: 0.15; }
+  @keyframes fruitFloat {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.15; } 90% { opacity: 0.15; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+  
+  .hero-content { position: relative; z-index: 10; text-align: center; padding: 0 20px; max-width: 900px; }
+  .hero-badge { display: inline-block; background: rgba(126,200,40,0.15); border: 1px solid rgba(126,200,40,0.4); color: var(--lime); padding: 8px 20px; border-radius: 100px; font-size: 0.78rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 28px; animation: fadeInDown 0.8s ease both; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 10vw, 8rem); font-weight: 900; line-height: 0.9; color: var(--white); margin-bottom: 10px; animation: fadeInUp 0.8s ease 0.2s both; }
+  .hero-title .highlight { color: transparent; -webkit-text-stroke: 2px var(--lime); font-style: italic; }
+  .hero-subtitle { font-family: 'Caveat', cursive; font-size: clamp(1.5rem, 4vw, 2.8rem); color: var(--lime); margin-bottom: 24px; animation: fadeInUp 0.8s ease 0.35s both; }
+  .hero-desc { color: rgba(255,255,255,0.6); font-size: 1.05rem; max-width: 520px; margin: 0 auto 48px; line-height: 1.7; animation: fadeInUp 0.8s ease 0.5s both; }
+  .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; animation: fadeInUp 0.8s ease 0.65s both; }
+  .btn-primary { background: linear-gradient(135deg, var(--lime), #5fa81e); color: var(--dark); padding: 16px 36px; border-radius: 100px; font-weight: 700; font-size: 0.95rem; text-decoration: none; border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 8px 30px rgba(126,200,40,0.35); letter-spacing: 0.3px; font-family: 'DM Sans', sans-serif; }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(126,200,40,0.5); }
+  .btn-secondary { background: transparent; color: var(--white); padding: 15px 36px; border-radius: 100px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 1.5px solid rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+  .btn-secondary:hover { border-color: var(--lime); color: var(--lime); }
+  .hero-stats { display: flex; gap: 48px; justify-content: center; margin-top: 64px; animation: fadeInUp 0.8s ease 0.8s both; }
+  .stat { text-align: center; }
+  .stat-number { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--lime); line-height: 1; }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .scroll-indicator { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.4); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; animation: fadeInUp 1s ease 1.2s both; }
+  .scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, rgba(126,200,40,0.6), transparent); animation: scrollPulse 1.5s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%, 100% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(0.6); opacity: 0.5; } }
+
+  /* ====== SECTION SHARED ====== */
+  .section-label { text-align: center; font-size: 0.78rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--lime); margin-bottom: 12px; }
+  .section-title { text-align: center; font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; color: var(--white); margin-bottom: 16px; line-height: 1.1; }
+  .section-title.dark { color: var(--text); }
+  .section-desc { text-align: center; color: rgba(255,255,255,0.5); max-width: 500px; margin: 0 auto 64px; font-size: 1rem; line-height: 1.7; }
+  .section-desc.dark { color: var(--muted); }
+
+  /* ====== ORDER OPTIONS ====== */
+  .order-section { background: var(--dark); padding: 80px 5%; }
+  .order-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+  .order-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 40px 32px; text-align: center; cursor: pointer; transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; overflow: hidden; }
+  .order-card::before { content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s; border-radius: 24px; }
+  .order-card:nth-child(1)::before { background: linear-gradient(135deg, rgba(126,200,40,0.15), transparent); }
+  .order-card:nth-child(2)::before { background: linear-gradient(135deg, rgba(249,115,22,0.15), transparent); }
+  .order-card:nth-child(3)::before { background: linear-gradient(135deg, rgba(251,191,36,0.15), transparent); }
+  .order-card:nth-child(4)::before { background: linear-gradient(135deg, rgba(34,197,94,0.15), transparent); }
+  .order-card:hover { transform: translateY(-8px) scale(1.02); border-color: rgba(255,255,255,0.25); }
+  .order-card:hover::before { opacity: 1; }
+  .order-icon { font-size: 3rem; margin-bottom: 20px; display: block; transition: transform 0.3s; }
+  .order-card:hover .order-icon { transform: scale(1.2) rotate(-5deg); }
+  .order-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--white); margin-bottom: 10px; }
+  .order-card p { color: rgba(255,255,255,0.5); font-size: 0.88rem; line-height: 1.6; margin-bottom: 24px; }
+  .order-btn { display: inline-block; padding: 12px 28px; border-radius: 100px; font-weight: 600; font-size: 0.85rem; border: none; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+  .order-card:nth-child(1) .order-btn { background: var(--lime); color: var(--dark); }
+  .order-card:nth-child(2) .order-btn { background: var(--orange); color: white; }
+  .order-card:nth-child(3) .order-btn { background: var(--yellow); color: var(--dark); }
+  .order-card:nth-child(4) .order-btn { background: #22c55e; color: white; }
+  .order-btn:hover { transform: scale(1.08); filter: brightness(1.1); }
+
+  /* ====== MENU ====== */
+  .menu-section { padding: 100px 5%; background: var(--cream); }
+  .menu-tabs { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 56px; }
+  .tab-btn { padding: 12px 28px; border-radius: 100px; border: 1.5px solid rgba(26,92,42,0.2); background: transparent; color: var(--muted); font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.25s; font-family: 'DM Sans', sans-serif; }
+  .tab-btn.active, .tab-btn:hover { background: var(--green); color: white; border-color: var(--green); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; }
+  .menu-category { display: none; }
+  .menu-category.active { display: contents; }
+  .menu-item { background: white; border-radius: 20px; padding: 28px; box-shadow: 0 2px 20px rgba(0,0,0,0.06); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); border: 1px solid rgba(0,0,0,0.05); position: relative; overflow: hidden; }
+  .menu-item::after { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 0; background: var(--lime); transition: height 0.3s; }
+  .menu-item:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+  .menu-item:hover::after { height: 100%; }
+  .item-emoji { font-size: 2.2rem; margin-bottom: 12px; display: block; }
+  .item-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .item-desc { font-size: 0.8rem; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
+  .item-footer { display: flex; align-items: center; justify-content: space-between; }
+  .item-price { font-weight: 700; font-size: 1.2rem; color: var(--green); }
+  .item-price span { font-size: 0.75rem; color: var(--muted); font-weight: 400; }
+  .qty-control { display: flex; align-items: center; gap: 10px; }
+  .qty-btn { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--lime); background: transparent; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; color: var(--green); font-weight: 700; transition: all 0.2s; }
+  .qty-btn:hover { background: var(--lime); color: var(--dark); }
+  .qty-display { font-weight: 700; font-size: 1rem; color: var(--green); min-width: 20px; text-align: center; }
+  .add-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--lime); border: none; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; color: var(--dark); font-weight: 700; transition: all 0.2s; }
+  .add-btn:hover { background: var(--green); color: white; transform: scale(1.15); }
+
+  /* ====== CART SIDEBAR ====== */
+  .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.3s; backdrop-filter: blur(4px); }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-sidebar { position: fixed; top: 0; right: -440px; width: 420px; max-width: 100vw; height: 100vh; background: white; z-index: 2001; transition: right 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); display: flex; flex-direction: column; box-shadow: -8px 0 60px rgba(0,0,0,0.2); }
+  .cart-sidebar.open { right: 0; }
+  .cart-header { padding: 28px; border-bottom: 1px solid rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: space-between; background: var(--dark); color: white; }
+  .cart-header h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; }
+  .cart-header .cart-count-label { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+  .cart-close { background: rgba(255,255,255,0.1); border: none; color: white; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1rem; transition: background 0.2s; }
+  .cart-close:hover { background: rgba(255,255,255,0.2); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 20px; }
+  .cart-item { display: flex; align-items: center; gap: 14px; padding: 16px; background: var(--cream); border-radius: 16px; margin-bottom: 12px; border: 1px solid rgba(0,0,0,0.05); }
+  .cart-item-emoji { font-size: 2rem; flex-shrink: 0; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 600; font-size: 0.95rem; color: var(--text); margin-bottom: 4px; }
+  .cart-item-price { font-size: 0.85rem; color: var(--green); font-weight: 700; }
+  .cart-item-qty { display: flex; align-items: center; gap: 10px; }
+  .cqty-btn { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--lime); background: transparent; cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; color: var(--green); font-weight: 700; transition: all 0.2s; }
+  .cqty-btn:hover { background: var(--lime); color: var(--dark); }
+  .cqty-display { font-weight: 700; font-size: 0.9rem; min-width: 20px; text-align: center; }
+  .cart-remove { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 1rem; padding: 4px; transition: transform 0.2s; }
+  .cart-remove:hover { transform: scale(1.2); }
+  .cart-empty { text-align: center; padding: 60px 20px; }
+  .cart-empty-icon { font-size: 4rem; margin-bottom: 16px; }
+  .cart-empty h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--text); margin-bottom: 8px; }
+  .cart-empty p { color: var(--muted); font-size: 0.9rem; }
+  .cart-footer { padding: 20px; border-top: 1px solid rgba(0,0,0,0.08); background: white; }
+  .cart-subtotal { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .cart-subtotal span { color: var(--muted); font-size: 0.9rem; }
+  .cart-subtotal strong { color: var(--text); font-size: 1rem; }
+  .cart-delivery-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .cart-delivery-row span { color: var(--muted); font-size: 0.9rem; }
+  .cart-delivery-row strong { color: var(--orange); font-size: 0.9rem; }
+  .cart-total { display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--dark); border-radius: 12px; margin-bottom: 16px; }
+  .cart-total span { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+  .cart-total strong { color: var(--lime); font-size: 1.3rem; font-weight: 700; }
+  .checkout-btn { width: 100%; padding: 16px; background: linear-gradient(135deg, var(--lime), #5fa81e); color: var(--dark); border: none; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; letter-spacing: 0.3px; }
+  .checkout-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(126,200,40,0.4); }
+  .checkout-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* ====== RESERVE TABLE ====== */
+  .reserve-section { background: linear-gradient(135deg, var(--green) 0%, #0d3d1a 100%); padding: 100px 5%; position: relative; overflow: hidden; }
+  .reserve-section::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; border-radius: 50%; background: rgba(126,200,40,0.1); filter: blur(60px); }
+  .reserve-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1100px; margin: 0 auto; align-items: center; }
+  .reserve-info .section-label { text-align: left; }
+  .reserve-info .section-title { text-align: left; }
+  .reserve-info .section-desc { text-align: left; margin: 0 0 40px; color: rgba(255,255,255,0.6); }
+  .reserve-features { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .reserve-features li { display: flex; align-items: center; gap: 14px; color: rgba(255,255,255,0.8); font-size: 0.95rem; }
+  .reserve-features li::before { content: '✓'; width: 28px; height: 28px; background: rgba(126,200,40,0.2); border: 1px solid rgba(126,200,40,0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--lime); font-weight: 700; font-size: 0.75rem; flex-shrink: 0; }
+  .reserve-form { background: rgba(255,255,255,0.07); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); border-radius: 28px; padding: 48px; }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: white; margin-bottom: 32px; font-weight: 700; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; color: rgba(255,255,255,0.6); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; color: white; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; outline: none; transition: border-color 0.2s; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--lime); }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .form-group select option { background: var(--green); color: white; }
+  .submit-btn { width: 100%; padding: 16px; background: linear-gradient(135deg, var(--lime), #5fa81e); color: var(--dark); border: none; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; margin-top: 8px; letter-spacing: 0.3px; }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(126,200,40,0.4); }
+  
+  /* ====== FEATURES ====== */
+  .features-section { padding: 100px 5%; background: white; }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; max-width: 1100px; margin: 0 auto; }
+  .feature-card { text-align: center; padding: 40px 24px; border-radius: 24px; background: var(--cream); transition: all 0.3s; }
+  .feature-card:hover { background: var(--green); transform: translateY(-6px); }
+  .feature-card:hover .feature-title, .feature-card:hover .feature-desc { color: white; }
+  .feature-icon { font-size: 2.8rem; margin-bottom: 20px; display: block; }
+  .feature-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--text); margin-bottom: 10px; transition: color 0.3s; }
+  .feature-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.6; transition: color 0.3s; }
+
+  /* ====== GALLERY MARQUEE ====== */
+  .gallery-section { padding: 80px 5%; background: var(--cream); overflow: hidden; }
+  .marquee-wrapper { overflow: hidden; margin-top: 48px; }
+  .marquee-track { display: flex; gap: 20px; animation: marquee 20s linear infinite; width: max-content; }
+  .marquee-track:hover { animation-play-state: paused; }
+  .gallery-card { width: 200px; height: 200px; border-radius: 20px; background: linear-gradient(135deg, var(--green), var(--lime)); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 3rem; flex-shrink: 0; transition: transform 0.3s; cursor: pointer; }
+  .gallery-card:hover { transform: scale(1.05); }
+  .gallery-card-label { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 600; color: white; margin-top: 10px; text-transform: uppercase; letter-spacing: 1px; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ====== TESTIMONIALS ====== */
+  .testimonials-section { padding: 100px 5%; background: var(--dark); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+  .testimonial-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 36px; transition: all 0.3s; }
+  .testimonial-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(126,200,40,0.3); transform: translateY(-4px); }
+  .stars { color: var(--yellow); font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
+  .testimonial-text { color: rgba(255,255,255,0.75); font-size: 0.95rem; line-height: 1.7; margin-bottom: 24px; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 14px; }
+  .author-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--lime), var(--green)); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+  .author-name { font-weight: 600; color: white; font-size: 0.95rem; }
+  .author-tag { font-size: 0.78rem; color: var(--lime); }
+
+  /* ====== ABOUT ====== */
+  .about-section { padding: 100px 5%; background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1100px; margin: 0 auto; align-items: center; }
+  .about-visual { position: relative; }
+  .about-big-emoji { font-size: 12rem; text-align: center; display: block; animation: aboutFloat 4s ease-in-out infinite; }
+  @keyframes aboutFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+  .about-stat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .about-stat-card { background: white; border-radius: 20px; padding: 24px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .about-stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--green); }
+  .about-stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+  .about-text .section-label { text-align: left; }
+  .about-text .section-title { text-align: left; color: var(--text); }
+  .about-desc { color: var(--muted); font-size: 1rem; line-height: 1.8; margin-bottom: 32px; }
+  .about-badges { display: flex; gap: 12px; flex-wrap: wrap; }
+  .about-badge { background: rgba(126,200,40,0.12); border: 1px solid rgba(126,200,40,0.3); color: var(--green); padding: 8px 18px; border-radius: 100px; font-size: 0.82rem; font-weight: 600; }
+
+  /* ====== CONTACT ====== */
+  .contact-section { padding: 100px 5%; background: white; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; max-width: 1100px; margin: 0 auto; }
+  .contact-info-cards { display: flex; flex-direction: column; gap: 20px; }
+  .contact-card { background: var(--cream); border-radius: 20px; padding: 28px; display: flex; gap: 18px; align-items: flex-start; transition: all 0.3s; border: 1px solid rgba(0,0,0,0.05); }
+  .contact-card:hover { transform: translateX(6px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+  .contact-card-icon { font-size: 2rem; flex-shrink: 0; }
+  .contact-card-label { font-weight: 700; color: var(--text); margin-bottom: 4px; font-size: 0.9rem; }
+  .contact-card-val { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .contact-card-val a { color: var(--green); text-decoration: none; font-weight: 600; }
+  .contact-form-wrap { background: var(--dark); border-radius: 28px; padding: 48px; }
+  .contact-form-wrap .form-title { color: white; }
+
+  /* ====== FOOTER ====== */
+  footer { background: #060f06; padding: 80px 5% 40px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; max-width: 1200px; margin: 0 auto 60px; }
+  .footer-desc { color: rgba(255,255,255,0.4); font-size: 0.88rem; line-height: 1.7; margin: 16px 0 24px; max-width: 280px; }
+  .social-links { display: flex; gap: 12px; }
+  .social-link { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.1rem; transition: all 0.2s; }
+  .social-link:hover { background: var(--lime); border-color: var(--lime); transform: translateY(-3px); }
+  .footer-col h4 { color: white; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--lime); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; color: rgba(255,255,255,0.3); font-size: 0.83rem; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom a { color: var(--lime); text-decoration: none; }
+
+  /* ====== FLOATING BUTTONS ====== */
+  .floating-btns { position: fixed; bottom: 28px; right: 28px; display: flex; flex-direction: column; gap: 12px; z-index: 500; }
+  .float-btn { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+  .float-btn:hover { transform: scale(1.15); }
+  .float-whatsapp { background: #25D366; }
+  .float-call { background: var(--orange); }
+
+  /* ====== MODAL OVERLAY ====== */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+  .modal { background: white; border-radius: 28px; padding: 48px; max-width: 540px; width: 100%; max-height: 90vh; overflow-y: auto; transform: translateY(20px); transition: transform 0.3s; }
+  .modal-overlay.active .modal { transform: translateY(0); }
+  .modal-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 32px; }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--text); }
+  .modal-subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+  .modal-close { background: rgba(0,0,0,0.08); border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1rem; transition: background 0.2s; flex-shrink: 0; }
+  .modal-close:hover { background: rgba(0,0,0,0.15); }
+  .modal .form-group label { color: var(--muted); }
+  .modal .form-group input, .modal .form-group select, .modal .form-group textarea { background: var(--cream); border: 1px solid rgba(0,0,0,0.12); border-radius: 12px; width: 100%; padding: 14px 18px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; outline: none; color: var(--text); transition: border-color 0.2s; }
+  .modal .form-group input:focus, .modal .form-group select:focus { border-color: var(--green); }
+  .modal .submit-btn { background: linear-gradient(135deg, var(--green), #0d3d1a); color: white; }
+  .success-msg { display: none; text-align: center; padding: 32px 0; }
+  .success-icon { font-size: 4rem; display: block; margin-bottom: 16px; }
+  .success-msg h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--text); margin-bottom: 8px; }
+  .success-msg p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+
+  /* ====== PAYMENT MODAL ====== */
+  .payment-modal { background: white; border-radius: 28px; padding: 0; max-width: 600px; width: 100%; max-height: 92vh; overflow-y: auto; }
+  .payment-header { background: var(--dark); color: white; padding: 28px 32px; border-radius: 28px 28px 0 0; display: flex; align-items: center; justify-content: space-between; }
+  .payment-header h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; }
+  .payment-body { padding: 32px; }
+  .payment-section-title { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 24px 0 14px; }
+  .payment-section-title:first-child { margin-top: 0; }
+  .order-summary-list { background: var(--cream); border-radius: 16px; padding: 16px; margin-bottom: 8px; }
+  .order-summary-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.06); font-size: 0.9rem; }
+  .order-summary-item:last-child { border-bottom: none; }
+  .order-summary-item span { color: var(--muted); }
+  .order-summary-item strong { color: var(--text); }
+  .order-summary-total { display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--dark); border-radius: 12px; margin-bottom: 24px; }
+  .order-summary-total span { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+  .order-summary-total strong { color: var(--lime); font-size: 1.2rem; }
+  .delivery-fields .form-group label { color: var(--muted); }
+  .delivery-fields .form-group input, .delivery-fields .form-group select { background: var(--cream); border: 1px solid rgba(0,0,0,0.12); border-radius: 12px; width: 100%; padding: 14px 18px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; outline: none; color: var(--text); }
+  .delivery-fields .form-group input:focus { border-color: var(--green); }
+  .payment-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+  .payment-option { padding: 20px; border: 2px solid rgba(0,0,0,0.1); border-radius: 16px; cursor: pointer; text-align: center; transition: all 0.25s; }
+  .payment-option:hover { border-color: var(--green); background: rgba(126,200,40,0.05); }
+  .payment-option.selected { border-color: var(--green); background: rgba(126,200,40,0.1); }
+  .payment-option-icon { font-size: 2.2rem; margin-bottom: 8px; display: block; }
+  .payment-option-label { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+  .payment-option-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .place-order-btn { width: 100%; padding: 18px; background: linear-gradient(135deg, var(--lime), #5fa81e); color: var(--dark); border: none; border-radius: 14px; font-weight: 700; font-size: 1.05rem; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; letter-spacing: 0.3px; }
+  .place-order-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(126,200,40,0.4); }
+  .order-success-wrap { text-align: center; padding: 48px 32px; }
+  .order-success-wrap .big-check { font-size: 5rem; display: block; margin-bottom: 20px; animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .order-success-wrap h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--text); margin-bottom: 12px; }
+  .order-success-wrap p { color: var(--muted); line-height: 1.7; margin-bottom: 8px; }
+  .order-id { background: var(--cream); border: 2px dashed rgba(126,200,40,0.4); border-radius: 12px; padding: 16px; margin: 20px 0; }
+  .order-id-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .order-id-value { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--green); font-weight: 700; }
+  .estimated-time { background: var(--dark); color: var(--lime); padding: 14px 24px; border-radius: 12px; font-size: 0.95rem; font-weight: 600; margin: 16px 0; }
+  .close-success-btn { background: var(--green); color: white; border: none; padding: 14px 36px; border-radius: 100px; font-weight: 700; font-size: 0.95rem; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-top: 8px; transition: all 0.2s; }
+  .close-success-btn:hover { background: var(--green-light); transform: translateY(-2px); }
+
+  /* ====== TOAST ====== */
+  .toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--dark); color: white; padding: 14px 28px; border-radius: 100px; font-size: 0.9rem; font-weight: 600; z-index: 9998; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); border: 1px solid rgba(126,200,40,0.3); white-space: nowrap; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ====== MOBILE NAV ====== */
+  .mobile-menu { display: none; position: fixed; top: 72px; left: 0; right: 0; background: rgba(15,26,15,0.98); backdrop-filter: blur(20px); flex-direction: column; padding: 24px 5%; gap: 20px; border-bottom: 1px solid rgba(126,200,40,0.2); z-index: 999; }
+  .mobile-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 500; }
+
+  /* ====== REVEAL ====== */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .reserve-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 28px; }
+    .cart-sidebar { width: 100%; right: -100%; }
+    .payment-options { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .about-stat-cards { grid-template-columns: 1fr 1fr; }
+    .hero-stats { flex-direction: column; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">juice <span>factory</span><sup>®</sup></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#order">Order</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reserve">Reserve</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="cart-nav-btn" onclick="toggleCart()" title="Your Cart">
+      🛒
+      <span class="cart-badge" id="cartBadge">0</span>
+    </div>
+    <a href="#menu" class="nav-cta">Order Now</a>
+    <button class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#order" onclick="toggleMenu()">Order</a>
+  <a href="#menu" onclick="toggleMenu()">Menu</a>
+  <a href="#reserve" onclick="toggleMenu()">Reserve Table</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="floating-fruits" id="floatingFruits"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Gondia's Freshest Juice Bar</div>
+    <h1 class="hero-title">juice <span class="highlight">factory</span></h1>
+    <p class="hero-subtitle">Fresh. Pure. Alive.</p>
+    <p class="hero-desc">Over 80+ drinks crafted fresh every day — juices, shakes, mocktails, health blends, pocket pizzas, sandwiches and more. Pure nature in every sip.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore Menu 🧃</button>
+      <button class="btn-secondary" onclick="openDeliveryOrder()">Order Delivery 🚴</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-number">80+</div><div class="stat-label">Menu Items</div></div>
+      <div class="stat"><div class="stat-number">3★</div><div class="stat-label">Google Rating</div></div>
+      <div class="stat"><div class="stat-number">100%</div><div class="stat-label">Fresh Daily</div></div>
+      <div class="stat"><div class="stat-number">3yrs</div><div class="stat-label">Serving Gondia</div></div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ORDER OPTIONS -->
+<section class="order-section" id="order">
+  <div class="section-label">How Would You Like To Order?</div>
+  <h2 class="section-title">Choose Your Experience</h2>
+  <p class="section-desc">From a cozy dine-in to doorstep delivery — we've got you covered in Gondia.</p>
+  <div class="order-cards">
+    <div class="order-card reveal" onclick="openModal('reserve')">
+      <span class="order-icon">🗓️</span>
+      <h3>Reserve a Table</h3>
+      <p>Book your spot in advance. Perfect for groups & special occasions.</p>
+      <button class="order-btn">Book Now</button>
+    </div>
+    <div class="order-card reveal" onclick="openModal('dinein')">
+      <span class="order-icon">🍽️</span>
+      <h3>Dine In</h3>
+      <p>Walk in or pre-order from your table. Fresh made just for you.</p>
+      <button class="order-btn">Order Here</button>
+    </div>
+    <div class="order-card reveal" onclick="openModal('takeaway')">
+      <span class="order-icon">🛍️</span>
+      <h3>Take Away</h3>
+      <p>Order ahead & pick up when it's ready. Quick & convenient.</p>
+      <button class="order-btn">Pre-Order</button>
+    </div>
+    <div class="order-card reveal" onclick="openDeliveryOrder()">
+      <span class="order-icon">🚴</span>
+      <h3>Home Delivery</h3>
+      <p>Fresh to your doorstep within Gondia. Add to cart & checkout!</p>
+      <button class="order-btn">Order Online</button>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-label reveal">Full Menu</div>
+  <h2 class="section-title dark reveal">Crafted With Love</h2>
+  <p class="section-desc dark reveal">Every item made fresh to order. Browse by category and add to your cart.</p>
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="showCategory('fruits', this)">🍊 Fruit Juices</button>
+    <button class="tab-btn" onclick="showCategory('veggies', this)">🥦 Veggie Juices</button>
+    <button class="tab-btn" onclick="showCategory('shakes', this)">🥛 Shakes</button>
+    <button class="tab-btn" onclick="showCategory('iceShakes', this)">🍦 Shake+IceCream</button>
+    <button class="tab-btn" onclick="showCategory('dryFruit', this)">🌰 Dry Fruit Shakes</button>
+    <button class="tab-btn" onclick="showCategory('mocktails', this)">🍹 Mocktails</button>
+    <button class="tab-btn" onclick="showCategory('health', this)">💚 Health Factory</button>
+    <button class="tab-btn" onclick="showCategory('food', this)">🍕 Food & Snacks</button>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <!-- Fruit Juices -->
+    <div class="menu-category active" id="cat-fruits">
+    </div>
+    <div class="menu-category" id="cat-veggies"></div>
+    <div class="menu-category" id="cat-shakes"></div>
+    <div class="menu-category" id="cat-iceShakes"></div>
+    <div class="menu-category" id="cat-dryFruit"></div>
+    <div class="menu-category" id="cat-mocktails"></div>
+    <div class="menu-category" id="cat-health"></div>
+    <div class="menu-category" id="cat-food"></div>
+  </div>
+</section>
+
+<!-- RESERVE TABLE -->
+<section class="reserve-section" id="reserve">
+  <div class="reserve-grid">
+    <div class="reserve-info">
+      <div class="section-label">Book Your Spot</div>
+      <h2 class="section-title">Reserve a Table</h2>
+      <p class="section-desc">Secure your seat at Juice Factory Gondia. Perfect for groups, birthdays, or a planned outing with family.</p>
+      <ul class="reserve-features">
+        <li>No reservation fee — completely free</li>
+        <li>Seats confirmed within 30 minutes</li>
+        <li>Special arrangements for groups 8+</li>
+        <li>Open daily 10 AM – 11 PM</li>
+        <li>Shop No. 03, Indira Gandhi Stadium, Gondia</li>
+      </ul>
+    </div>
+    <div class="reserve-form">
+      <div class="form-title">Make a Reservation</div>
+      <div id="reserveFormContent">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="rName" placeholder="Full name">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="rPhone" placeholder="+91 XXXXX XXXXX">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="rDate">
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <select id="rTime">
+              <option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option>
+              <option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option>
+              <option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option>
+              <option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option>
+              <option>10:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Number of Guests</label>
+          <select>
+            <option>2 guests</option><option>3-4 guests</option>
+            <option>5-6 guests</option><option>7-8 guests</option><option>8+ guests (group)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea placeholder="Birthday celebration, dietary needs, etc." rows="3" style="resize:vertical;"></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitReservation()">Confirm Reservation 🎉</button>
+      </div>
+      <div class="success-msg" id="reserveSuccess">
+        <span class="success-icon">🎉</span>
+        <h3>Table Reserved!</h3>
+        <p>We'll call you within 30 minutes to confirm your booking. See you at Juice Factory!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES / WHY US -->
+<section class="features-section" id="about">
+  <div class="section-label reveal" style="color:var(--green)">Why Juice Factory?</div>
+  <h2 class="section-title dark reveal">Pure. Fresh. Delicious.</h2>
+  <p class="section-desc dark reveal" style="color:var(--muted)">We don't just make juices. We craft experiences with the finest ingredients.</p>
+  <div class="features-grid">
+    <div class="feature-card reveal"><span class="feature-icon">🌿</span><div class="feature-title">100% Fresh</div><div class="feature-desc">Every drink squeezed or blended fresh to order. No preservatives, no artificial flavors.</div></div>
+    <div class="feature-card reveal"><span class="feature-icon">🥝</span><div class="feature-title">80+ Varieties</div><div class="feature-desc">From exotic fruits to therapeutic health blends — something for everyone, every mood.</div></div>
+    <div class="feature-card reveal"><span class="feature-icon">💰</span><div class="feature-title">Best Value</div><div class="feature-desc">Starting at just ₹30. Premium quality at prices that respect your pocket.</div></div>
+    <div class="feature-card reveal"><span class="feature-icon">🚴</span><div class="feature-title">Home Delivery</div><div class="feature-desc">Fresh deliveries across Gondia. Pay cash or UPI at the door, no advance needed.</div></div>
+    <div class="feature-card reveal"><span class="feature-icon">💚</span><div class="feature-title">Health First</div><div class="feature-desc">Our Health Factory range is designed with therapeutic nutrition — Retina Factor, Iron Factor and more.</div></div>
+    <div class="feature-card reveal"><span class="feature-icon">🏆</span><div class="feature-title">Trusted Brand</div><div class="feature-desc">Serving Gondia for 3+ years. A registered brand — juice factory<sup>®</sup> — loved by hundreds.</div></div>
+  </div>
+</section>
+
+<!-- GALLERY MARQUEE -->
+<section class="gallery-section">
+  <div class="section-label" style="color:var(--green)">What We Serve</div>
+  <h2 class="section-title dark">A World of Flavours</h2>
+  <div class="marquee-wrapper">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section style="padding:100px 5%; background:white;">
+  <div class="about-grid">
+    <div class="about-visual">
+      <span class="about-big-emoji">🧃</span>
+      <div class="about-stat-cards">
+        <div class="about-stat-card"><div class="about-stat-num">80+</div><div class="about-stat-label">Menu Items</div></div>
+        <div class="about-stat-card"><div class="about-stat-num">3+</div><div class="about-stat-label">Years Open</div></div>
+        <div class="about-stat-card"><div class="about-stat-num">11PM</div><div class="about-stat-label">We Close</div></div>
+        <div class="about-stat-card"><div class="about-stat-num">₹30</div><div class="about-stat-label">Starts From</div></div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label" style="color:var(--green);text-align:left">Our Story</div>
+      <h2 class="section-title dark" style="text-align:left">Gondia's Favourite<br>Juice Bar</h2>
+      <p class="about-desc">Juice Factory<sup>®</sup> started with a simple belief — that fresh, natural drinks should be affordable and available to everyone. From the first glass we poured in Gondia, we've been obsessed with quality, variety, and smiles.</p>
+      <p class="about-desc">Located at Shop No. 03, Indira Gandhi Stadium, Gonpur Rail Toly, we serve over 80 fresh items daily — from seasonal fruit juices and immunity boosters to pocket pizzas and Maggi. Open 10 AM to 11 PM, every day.</p>
+      <div class="about-badges">
+        <span class="about-badge">🌿 No Preservatives</span>
+        <span class="about-badge">✅ Registered Brand</span>
+        <span class="about-badge">🚴 Home Delivery</span>
+        <span class="about-badge">📱 WhatsApp Orders</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-label reveal">Happy Customers</div>
+  <h2 class="section-title reveal">What People Say</h2>
+  <p class="section-desc reveal">From Gondia with love ❤️</p>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"The JF Special Juice is absolutely incredible. I visit at least twice a week. Nothing beats a fresh mango shake on a hot Gondia afternoon!"</p>
+      <div class="testimonial-author"><div class="author-avatar">👩</div><div><div class="author-name">Priya Sharma</div><div class="author-tag">Regular Customer</div></div></div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Tried the Hangover Night mocktail and it blew my mind! The pocket pizzas are also amazing. Very affordable and super fresh. Highly recommend!"</p>
+      <div class="testimonial-author"><div class="author-avatar">👨</div><div><div class="author-name">Rahul Deshmukh</div><div class="author-tag">College Student</div></div></div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★☆</div>
+      <p class="testimonial-text">"The Health Factory range is a game changer for someone like me trying to stay fit. The Skin Factor and Iron Factor juices are now part of my daily routine!"</p>
+      <div class="testimonial-author"><div class="author-avatar">👩</div><div><div class="author-name">Anita Patel</div><div class="author-tag">Health Enthusiast</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-label reveal" style="color:var(--green)">Find Us</div>
+  <h2 class="section-title dark reveal">Get in Touch</h2>
+  <p class="section-desc dark reveal" style="color:var(--muted)">We're open 10 AM to 11 PM, every day. Come visit or reach out anytime!</p>
+  <div class="contact-grid">
+    <div class="contact-info-cards">
+      <div class="contact-card reveal">
+        <span class="contact-card-icon">📍</span>
+        <div><div class="contact-card-label">Our Location</div><div class="contact-card-val">Shop No. 03, Indira Gandhi Stadium,<br>Gonpur, Rail Toly, Gondia, Maharashtra 441601</div></div>
+      </div>
+      <div class="contact-card reveal">
+        <span class="contact-card-icon">📞</span>
+        <div><div class="contact-card-label">Call Us</div><div class="contact-card-val"><a href="tel:07822013058">07822-013058</a></div></div>
+      </div>
+      <div class="contact-card reveal">
+        <span class="contact-card-icon">💬</span>
+        <div><div class="contact-card-label">WhatsApp Order</div><div class="contact-card-val"><a href="https://wa.me/917822013058" target="_blank">Chat on WhatsApp</a></div></div>
+      </div>
+      <div class="contact-card reveal">
+        <span class="contact-card-icon">⏰</span>
+        <div><div class="contact-card-label">Opening Hours</div><div class="contact-card-val">Monday – Sunday<br>10:00 AM – 11:00 PM</div></div>
+      </div>
+      <div class="contact-card reveal">
+        <span class="contact-card-icon">🌐</span>
+        <div><div class="contact-card-label">Website</div><div class="contact-card-val"><a href="https://www.juicefactory.info" target="_blank">www.juicefactory.info</a></div></div>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal">
+      <div class="form-title">Send a Message</div>
+      <div id="contactFormContent">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Enter your name" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:white;">
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:white;">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="4" placeholder="Your enquiry, feedback or bulk order request..." style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:white;resize:vertical;border-radius:12px;width:100%;padding:14px 18px;font-family:'DM Sans',sans-serif;font-size:0.95rem;outline:none;"></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitContact()">Send Message 💬</button>
+      </div>
+      <div class="success-msg" id="contactSuccess">
+        <span class="success-icon">✅</span>
+        <h3>Message Sent!</h3>
+        <p>We'll get back to you within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">juice <span>factory</span><sup>®</sup></span>
+      <p class="footer-desc">Gondia's freshest juice bar — serving pure, natural drinks made with love. Every sip, a burst of nature.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">📘</a>
+        <a href="#" class="social-link">📸</a>
+        <a href="#" class="social-link">🐦</a>
+        <a href="https://wa.me/917822013058" class="social-link">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul class="footer-links">
+        <li><a href="#menu" onclick="showCategory('fruits', null)">Fruit Juices</a></li>
+        <li><a href="#menu" onclick="showCategory('veggies', null)">Veggie Juices</a></li>
+        <li><a href="#menu" onclick="showCategory('shakes', null)">Shakes</a></li>
+        <li><a href="#menu" onclick="showCategory('mocktails', null)">Mocktails</a></li>
+        <li><a href="#menu" onclick="showCategory('health', null)">Health Factory</a></li>
+        <li><a href="#menu" onclick="showCategory('food', null)">Snacks & Food</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Order</h4>
+      <ul class="footer-links">
+        <li><a href="#order" onclick="openModal('dinein')">Dine In</a></li>
+        <li><a href="#order" onclick="openModal('takeaway')">Take Away</a></li>
+        <li><a href="#" onclick="openDeliveryOrder()">Home Delivery</a></li>
+        <li><a href="#reserve">Reserve Table</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="tel:07822013058">Call: 07822-013058</a></li>
+        <li><a href="https://wa.me/917822013058">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Juice Factory® Gondia. All rights reserved.</p>
+    <p>Made with 💚 for <a href="#">IIMB Web Dev Final Project</a></p>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <div>
+      <h2>🛒 Your Cart</h2>
+      <div class="cart-count-label" id="cartCountLabel">0 items</div>
+    </div>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItemsList">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🧃</div>
+      <h3>Cart is empty</h3>
+      <p>Browse our menu and add your favourite drinks!</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+    <div class="cart-delivery-row"><span>Delivery charge</span><strong>₹20</strong></div>
+    <div class="cart-total"><span>Total Payable</span><strong id="cartTotal">₹0</strong></div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- MODALS (Dine In / Take Away) -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="mainModal">
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- PAYMENT / CHECKOUT MODAL -->
+<div class="modal-overlay" id="paymentOverlay" onclick="closePaymentModal(event)">
+  <div class="payment-modal" id="paymentModal">
+    <div id="paymentBody"></div>
+  </div>
+</div>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating-btns">
+  <a href="https://wa.me/917822013058" class="float-btn float-whatsapp" title="WhatsApp">💬</a>
+  <a href="tel:07822013058" class="float-btn float-call" title="Call">📞</a>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">🛒 <span id="toastMsg"></span></div>
+
+<script>
+// ======= MENU DATA =======
+const menuData = {
+  fruits: [
+    {name:'Melon Musk',desc:'Musk Melon + Water Melon blend',price:60,emoji:'🍈'},
+    {name:'Water Melon Juice',desc:'Pure chilled watermelon',price:60,emoji:'🍉'},
+    {name:'Kharbuja Juice',desc:'Sweet muskmelon juice',price:60,emoji:'🍈'},
+    {name:'Mosambi Juice',desc:'Fresh sweet lime',price:70,emoji:'🍋'},
+    {name:'Orange Juice',desc:'Freshly squeezed oranges',price:70,emoji:'🍊'},
+    {name:'Twin City',desc:'Pineapple + Sweet Lime',price:80,emoji:'🍍'},
+    {name:'Apple Juice',desc:'Fresh red apple juice',price:80,emoji:'🍎'},
+    {name:'Black Grapes Juice',desc:'Rich dark grape juice',price:90,emoji:'🍇'},
+    {name:'Guava Juice',desc:'Sweet pink guava juice',price:90,emoji:'🍐'},
+    {name:'Pinaya Juice',desc:'Pineapple + Papaya fusion',price:80,emoji:'🍍'},
+    {name:'Pineapple Juice',desc:'Tropical sweet pineapple',price:70,emoji:'🍍'},
+    {name:'Sunrise',desc:'Orange + Sweet Lime mix',price:80,emoji:'🌅'},
+    {name:'Annar Juice',desc:'Fresh pomegranate juice',price:99,emoji:'🫐'},
+    {name:'JF Special Juice',desc:'Our signature secret blend',price:99,emoji:'⭐'},
+    {name:'Kiwi Juice',desc:'Tangy fresh kiwi',price:90,emoji:'🥝'},
+    {name:'Mango Juice',desc:'Seasonal Alphonso mango',price:90,emoji:'🥭'},
+    {name:'Strawberry Juice',desc:'Fresh strawberries',price:90,emoji:'🍓'},
+    {name:'Jamun Juice',desc:'Traditional Indian jamun',price:90,emoji:'🫐'},
+    {name:'Honey Bunny',desc:'Honey + fruit blend',price:99,emoji:'🍯'},
+  ],
+  veggies: [
+    {name:'Jeera Jal',desc:'Cumin infused cooling drink',price:30,emoji:'🌿'},
+    {name:'Amla Juice',desc:'Indian gooseberry immunity booster',price:40,emoji:'🍃'},
+    {name:'Beet Root Juice',desc:'Rich iron-packed beetroot',price:40,emoji:'🟣'},
+    {name:'Goya (Karela) Juice',desc:'Bitter gourd for blood sugar',price:40,emoji:'🥒'},
+    {name:'Louki Juice',desc:'Bottle gourd cooling juice',price:40,emoji:'🟩'},
+    {name:'Palak Garden',desc:'Spinach green detox',price:50,emoji:'🥬'},
+    {name:'Carrot Juice',desc:'Beta-carotene rich carrot',price:50,emoji:'🥕'},
+    {name:'CBT',desc:'Carrot + Beet + Tomato power mix',price:70,emoji:'🥕'},
+    {name:'ABC',desc:'Apple + Beet + Carrot immunity triple',price:90,emoji:'🍎'},
+  ],
+  shakes: [
+    {name:'Banana Shake',desc:'Creamy banana blend',price:70,emoji:'🍌'},
+    {name:'Banana Rose Shake',desc:'Banana with rose essence',price:80,emoji:'🌹'},
+    {name:'Papaya Shake',desc:'Smooth papaya shake',price:70,emoji:'🧡'},
+    {name:'Kharbuja Shake',desc:'Muskmelon shake',price:80,emoji:'🍈'},
+    {name:'Raat Rani Shake',desc:'Night queen special shake',price:80,emoji:'🌙'},
+    {name:'Apple Shake',desc:'Fresh apple shake',price:99,emoji:'🍎'},
+    {name:'Chikoo Shake',desc:'Sapodilla shake',price:90,emoji:'🟤'},
+    {name:'Choco Banana Shake',desc:'Chocolate + banana delight',price:90,emoji:'🍫'},
+    {name:'Cold Coffee',desc:'Chilled coffee shake',price:90,emoji:'☕'},
+    {name:'Guava Shake',desc:'Sweet pink guava shake',price:90,emoji:'🍐'},
+    {name:'Kiwi Shake',desc:'Tangy kiwi shake',price:99,emoji:'🥝'},
+    {name:'Oreo Shake',desc:'Crushed Oreo milk shake',price:90,emoji:'🍪'},
+    {name:'Butter Scotch Shake',desc:'Rich butterscotch shake',price:99,emoji:'🍮'},
+    {name:'Chikoo Choco Shake',desc:'Sapodilla + chocolate combo',price:99,emoji:'🍫'},
+    {name:'Chocolate Shake',desc:'Pure chocolate shake',price:99,emoji:'🍫'},
+    {name:'Mango Shake',desc:'Seasonal mango shake',price:99,emoji:'🥭'},
+    {name:'Sitafal Shake',desc:'Custard apple shake',price:99,emoji:'💚'},
+    {name:'Strawberry Shake',desc:'Fresh strawberry shake',price:99,emoji:'🍓'},
+    {name:'Vanilla Shake',desc:'Classic vanilla shake',price:99,emoji:'🍦'},
+    {name:'Vanilla Rose Shake',desc:'Vanilla with rose syrup',price:99,emoji:'🌹'},
+  ],
+  iceShakes: [
+    {name:'Mango Shake with Ice Cream',desc:'Mango shake topped with ice cream scoop',price:109,emoji:'🥭'},
+    {name:'Litchi Shake with Ice Cream',desc:'Litchi shake with creamy scoop',price:109,emoji:'🍡'},
+    {name:'Strawberry Shake with Ice Cream',desc:'Strawberry shake with ice cream',price:109,emoji:'🍓'},
+  ],
+  dryFruit: [
+    {name:'Keshar Shake',desc:'Saffron milk shake',price:70,emoji:'🌸'},
+    {name:'Date Shake',desc:'Dates & milk power shake',price:90,emoji:'🌴'},
+    {name:'Anjeer Shake',desc:'Fig shake',price:99,emoji:'🫐'},
+    {name:'Pista Shake',desc:'Pistachio shake',price:90,emoji:'💚'},
+    {name:'Anjeer Badam Shake',desc:'Fig + Almond combo',price:109,emoji:'🫐'},
+    {name:'Kaju Badam Shake',desc:'Cashew + Almond premium shake',price:109,emoji:'🌰'},
+  ],
+  mocktails: [
+    {name:'Hangover Night',desc:'Citrus trio mocktail',price:40,emoji:'🍹'},
+    {name:'Lemon Drink',desc:'Fresh lemon cooler',price:40,emoji:'🍋'},
+    {name:'Ginger Cleanser',desc:'Ginger lemon detox',price:50,emoji:'🌿'},
+    {name:'Lemon Cola',desc:'Lemon meets cola fizz',price:40,emoji:'🥤'},
+    {name:'Masala Cold Drink',desc:'Spiced cold drink',price:50,emoji:'🌶️'},
+    {name:'Blue Lagoon Mojito',desc:'Blue curacao mojito',price:70,emoji:'💙'},
+    {name:'Green Heaven Mojito',desc:'Mint & lime mojito',price:70,emoji:'💚'},
+    {name:'Mojito',desc:'Classic fresh mojito',price:70,emoji:'🍃'},
+    {name:'Rose Soda',desc:'Rose flavoured soda',price:50,emoji:'🌹'},
+    {name:'Shikanji Soda',desc:'Spiced lemon soda',price:50,emoji:'🍋'},
+    {name:'Green Apple Soda',desc:'Apple fizz soda',price:60,emoji:'🍏'},
+    {name:'Kachha Mango Soda',desc:'Raw mango soda',price:60,emoji:'🥭'},
+  ],
+  health: [
+    {name:'Retina Factor',desc:'Carrot + Citrus Fruit for eye health',price:70,emoji:'👁️'},
+    {name:'Energy Factor',desc:'Glucorange + Lemon + Ginger boost',price:60,emoji:'⚡'},
+    {name:'Power Factor',desc:'Broccoli + Palak + Cucumber strength blend',price:70,emoji:'💪'},
+    {name:'Iron Factor',desc:'Apple + Tomato + Annar iron boost',price:70,emoji:'🔴'},
+    {name:'Skin Factor',desc:'Cucumber + Tomato + Beet + Palak + Carrot glow blend',price:70,emoji:'✨'},
+    {name:'Diabetes Factor',desc:'Jamun + Guava + Papaya sugar control',price:80,emoji:'💙'},
+  ],
+  food: [
+    {name:'Fruit Jam Sandwich',desc:'Sweet jam sandwich',price:60,emoji:'🥪'},
+    {name:'Club Sandwich (Non-Grilled)',desc:'Classic club sandwich',price:50,emoji:'🥪'},
+    {name:'Jain Sandwich',desc:'No onion no garlic',price:70,emoji:'🥪'},
+    {name:'Spring Onion Cheese Sandwich',desc:'Cheesy spring onion',price:80,emoji:'🧀'},
+    {name:'Cheese Butter Sandwich',desc:'Classic cheese butter',price:70,emoji:'🧀'},
+    {name:'Corn Mayonnaise Sandwich',desc:'Corn & mayo filling',price:80,emoji:'🌽'},
+    {name:'Bombay Masala Sandwich',desc:'Street style masala',price:80,emoji:'🌶️'},
+    {name:'Cheese Aloo Sandwich',desc:'Potato cheese combo',price:90,emoji:'🥔'},
+    {name:'Cheese Chilli Milli Sandwich',desc:'Spicy cheesy treat',price:90,emoji:'🌶️'},
+    {name:'Corn Cheese Sandwich',desc:'Sweet corn & cheese',price:90,emoji:'🌽'},
+    {name:'Pizza Sandwich',desc:'Pizza flavoured sandwich',price:109,emoji:'🍕'},
+    {name:'Tandoori Paneer Sandwich',desc:'Paneer with tandoori spices',price:100,emoji:'🧀'},
+    {name:'Fuzzi Pocket Pizza',desc:'Mini pocket pizza',price:50,emoji:'🍕'},
+    {name:'Mexican Pocket Pizza',desc:'Mexican spiced mini pizza',price:50,emoji:'🍕'},
+    {name:'Asian Pocket Pizza',desc:'Asian fusion mini pizza',price:55,emoji:'🍕'},
+    {name:'Smokey Tamari Pocket Pizza',desc:'Smoky pocket pizza',price:60,emoji:'🍕'},
+    {name:'Marghrita Pocket Pizza',desc:'Classic margherita',price:55,emoji:'🍕'},
+    {name:'Plain Maggi',desc:'Classic Maggi noodles',price:55,emoji:'🍜'},
+    {name:'Butter Maggi',desc:'Buttery Maggi',price:65,emoji:'🍜'},
+    {name:'Chezwan Maggi',desc:'Schezwan spiced Maggi',price:65,emoji:'🍜'},
+    {name:'Picy Lemon Maggi',desc:'Spicy lemon Maggi',price:70,emoji:'🍜'},
+    {name:'Tandoori Maggi',desc:'Tandoori masala Maggi',price:70,emoji:'🍜'},
+    {name:'Corn Cheese Maggi',desc:'Corn and cheese Maggi',price:75,emoji:'🍜'},
+    {name:'Dori Maggi',desc:'Thread Maggi special',price:80,emoji:'🍜'},
+    {name:'Salted Fries',desc:'Classic salted french fries',price:60,emoji:'🍟'},
+    {name:'Peri Peri Fries',desc:'Spicy peri peri fries',price:80,emoji:'🍟'},
+    {name:'Mix Sprout Chaat',desc:'Healthy sprout chaat',price:40,emoji:'🥗'},
+    {name:'Moong Chaat',desc:'Moong bean chaat',price:40,emoji:'🥗'},
+    {name:'Cheese Sprout Chaat',desc:'Cheese topped sprout chaat',price:50,emoji:'🥗'},
+    {name:'Water Melon Salad',desc:'Fresh watermelon salad',price:50,emoji:'🍉'},
+    {name:'Sweet Corn',desc:'Buttered sweet corn',price:60,emoji:'🌽'},
+    {name:'Pineapple Slice Salad',desc:'Fresh pineapple slices',price:70,emoji:'🍍'},
+    {name:'Mix Fruit Salad',desc:'Seasonal mixed fruit salad',price:80,emoji:'🥗'},
+    {name:'Melom Cream',desc:'Muskmelon with cream',price:80,emoji:'🍈'},
+    {name:'Oreo Shots',desc:'Crushed Oreo milk shots',price:30,emoji:'🍪'},
+    {name:'Kachhi Guava Shots',desc:'Raw guava shots',price:30,emoji:'🍐'},
+    {name:'Kachha Aam Shots',desc:'Raw mango shots',price:30,emoji:'🥭'},
+    {name:'Pineapple Shots',desc:'Pineapple mini shots',price:30,emoji:'🍍'},
+  ]
+};
+
+// ======= CART STATE =======
+let cart = {};
+let deliveryMode = false;
+
+// ======= RENDER MENU =======
+function renderMenu() {
+  Object.keys(menuData).forEach(cat => {
+    const container = document.getElementById('cat-' + cat);
+    if (!container) return;
+    menuData[cat].forEach((item, idx) => {
+      const key = cat + '_' + idx;
+      const div = document.createElement('div');
+      div.className = 'menu-item';
+      div.innerHTML = `
+        <span class="item-emoji">${item.emoji}</span>
+        <div class="item-name">${item.name}</div>
+        <div class="item-desc">${item.desc}</div>
+        <div class="item-footer">
+          <div class="item-price">₹${item.price} <span>/glass</span></div>
+          <div class="qty-control" id="qc-${key}" style="display:none">
+            <button class="qty-btn" onclick="changeQty('${key}','${cat}',${idx},-1)">−</button>
+            <span class="qty-display" id="qd-${key}">0</span>
+            <button class="qty-btn" onclick="changeQty('${key}','${cat}',${idx},1)">+</button>
+          </div>
+          <button class="add-btn" id="ab-${key}" onclick="addToCartFromMenu('${key}','${cat}',${idx})">+</button>
+        </div>`;
+      container.appendChild(div);
+    });
+  });
+}
+
+function addToCartFromMenu(key, cat, idx) {
+  const item = menuData[cat][idx];
+  cart[key] = { ...item, qty: 1, key, cat, idx };
+  document.getElementById('ab-' + key).style.display = 'none';
+  document.getElementById('qc-' + key).style.display = 'flex';
+  document.getElementById('qd-' + key).textContent = '1';
+  updateCartUI();
+  showToast(`${item.emoji} ${item.name} added to cart!`);
+}
+
+function changeQty(key, cat, idx, delta) {
+  if (!cart[key]) return;
+  cart[key].qty += delta;
+  if (cart[key].qty <= 0) {
+    delete cart[key];
+    document.getElementById('ab-' + key).style.display = 'flex';
+    document.getElementById('qc-' + key).style.display = 'none';
+    document.getElementById('qd-' + key).textContent = '0';
+  } else {
+    document.getElementById('qd-' + key).textContent = cart[key].qty;
+  }
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const keys = Object.keys(cart);
+  const totalItems = keys.reduce((sum, k) => sum + cart[k].qty, 0);
+  const subtotal = keys.reduce((sum, k) => sum + cart[k].qty * cart[k].price, 0);
+
+  // Badge
+  const badge = document.getElementById('cartBadge');
+  if (totalItems > 0) { badge.style.display = 'flex'; badge.textContent = totalItems; }
+  else { badge.style.display = 'none'; }
+
+  // Cart label
+  document.getElementById('cartCountLabel').textContent = totalItems + ' item' + (totalItems !== 1 ? 's' : '');
+
+  // Items list
+  const list = document.getElementById('cartItemsList');
+  if (totalItems === 0) {
+    list.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🧃</div><h3>Cart is empty</h3><p>Browse our menu and add your favourites!</p></div>`;
+    document.getElementById('cartFooter').style.display = 'none';
+    return;
+  }
+
+  list.innerHTML = keys.map(k => {
+    const item = cart[k];
+    return `<div class="cart-item">
+      <div class="cart-item-emoji">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</div>
+      </div>
+      <div class="cart-item-qty">
+        <button class="cqty-btn" onclick="changeQty('${k}','${item.cat}',${item.idx},-1)">−</button>
+        <span class="cqty-display">${item.qty}</span>
+        <button class="cqty-btn" onclick="changeQty('${k}','${item.cat}',${item.idx},1)">+</button>
+      </div>
+      <button class="cart-remove" onclick="removeFromCart('${k}')">🗑️</button>
+    </div>`;
+  }).join('');
+
+  document.getElementById('cartSubtotal').textContent = '₹' + subtotal;
+  document.getElementById('cartTotal').textContent = '₹' + (subtotal + 20);
+  document.getElementById('cartFooter').style.display = 'block';
+}
+
+function removeFromCart(key) {
+  if (!cart[key]) return;
+  const { cat, idx } = cart[key];
+  const k = key;
+  cart[key].qty = 0;
+  delete cart[key];
+  // Reset menu item UI
+  const ab = document.getElementById('ab-' + k);
+  const qc = document.getElementById('qc-' + k);
+  const qd = document.getElementById('qd-' + k);
+  if (ab) ab.style.display = 'flex';
+  if (qc) qc.style.display = 'none';
+  if (qd) qd.textContent = '0';
+  updateCartUI();
+}
+
+function toggleCart() {
+  document.getElementById('cartOverlay').classList.toggle('open');
+  document.getElementById('cartSidebar').classList.toggle('open');
+}
+
+// ======= CHECKOUT / PAYMENT =======
+function openCheckout() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartSidebar').classList.remove('open');
+  showPaymentModal();
+}
+
+function openDeliveryOrder() {
+  // If cart empty, scroll to menu
+  if (Object.keys(cart).length === 0) {
+    document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    showToast('Add items to your cart first! 🧃');
+    return;
+  }
+  showPaymentModal();
+}
+
+let selectedPayment = 'cash';
+
+function showPaymentModal() {
+  const keys = Object.keys(cart);
+  const subtotal = keys.reduce((sum, k) => sum + cart[k].qty * cart[k].price, 0);
+  const total = subtotal + 20;
+
+  const itemsHtml = keys.map(k => {
+    const item = cart[k];
+    return `<div class="order-summary-item">
+      <span>${item.emoji} ${item.name} × ${item.qty}</span>
+      <strong>₹${item.price * item.qty}</strong>
+    </div>`;
+  }).join('');
+
+  document.getElementById('paymentBody').innerHTML = `
+    <div class="payment-header">
+      <h2>🛒 Checkout</h2>
+      <button class="cart-close" onclick="closePaymentModalDirect()">✕</button>
+    </div>
+    <div class="payment-body">
+      <div id="checkoutForm">
+        <div class="payment-section-title">📋 Order Summary</div>
+        <div class="order-summary-list">
+          ${itemsHtml}
+          <div class="order-summary-item"><span>Delivery Charge</span><strong>₹20</strong></div>
+        </div>
+        <div class="order-summary-total"><span>Total Payable</span><strong>₹${total}</strong></div>
+
+        <div class="payment-section-title">📍 Delivery Details</div>
+        <div class="delivery-fields">
+          <div class="form-group">
+            <label style="color:var(--muted);font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;display:block;">Full Name *</label>
+            <input type="text" id="dName" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label style="color:var(--muted);font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;display:block;">Phone Number *</label>
+            <input type="tel" id="dPhone" placeholder="+91 XXXXX XXXXX" required>
+          </div>
+          <div class="form-group">
+            <label style="color:var(--muted);font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;display:block;">Delivery Address *</label>
+            <input type="text" id="dAddress" placeholder="House/flat no., street, area in Gondia" required>
+          </div>
+          <div class="form-group">
+            <label style="color:var(--muted);font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;display:block;">Landmark (Optional)</label>
+            <input type="text" id="dLandmark" placeholder="Nearby landmark">
+          </div>
+        </div>
+
+        <div class="payment-section-title">💳 Payment Method (At Delivery)</div>
+        <div class="payment-options">
+          <div class="payment-option selected" id="pay-cash" onclick="selectPayment('cash')">
+            <span class="payment-option-icon">💵</span>
+            <div class="payment-option-label">Pay by Cash</div>
+            <div class="payment-option-sub">Pay when delivered</div>
+          </div>
+          <div class="payment-option" id="pay-upi" onclick="selectPayment('upi')">
+            <span class="payment-option-icon">📱</span>
+            <div class="payment-option-label">Pay by UPI</div>
+            <div class="payment-option-sub">Scan & pay at door</div>
+          </div>
+        </div>
+
+        <button class="place-order-btn" onclick="placeOrder(${total})">
+          🚴 Place Order — ₹${total}
+        </button>
+      </div>
+      <div id="orderSuccess" style="display:none">
+        <div class="order-success-wrap">
+          <span class="big-check">🎉</span>
+          <h2>Order Placed!</h2>
+          <p>Your fresh order is being prepared and will reach you soon!</p>
+          <div class="order-id">
+            <div class="order-id-label">Order ID</div>
+            <div class="order-id-value" id="orderId">#JF0000</div>
+          </div>
+          <div class="estimated-time">⏱️ Estimated Delivery: 30–45 minutes</div>
+          <p style="font-size:0.88rem;color:var(--muted)">Our delivery executive will call you before arriving. Payment to be made <strong id="payMethod">by cash</strong> at delivery.</p>
+          <br>
+          <button class="close-success-btn" onclick="closePaymentModalDirect(); clearCartAfterOrder()">Done 🌿</button>
+        </div>
+      </div>
+    </div>`;
+
+  document.getElementById('paymentOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  selectedPayment = 'cash';
+}
+
+function selectPayment(type) {
+  selectedPayment = type;
+  document.getElementById('pay-cash').classList.toggle('selected', type === 'cash');
+  document.getElementById('pay-upi').classList.toggle('selected', type === 'upi');
+}
+
+function placeOrder(total) {
+  const name = document.getElementById('dName').value.trim();
+  const phone = document.getElementById('dPhone').value.trim();
+  const address = document.getElementById('dAddress').value.trim();
+  if (!name) { showToast('Please enter your name'); return; }
+  if (!phone) { showToast('Please enter your phone number'); return; }
+  if (!address) { showToast('Please enter your delivery address'); return; }
+
+  const orderId = '#JF' + Math.floor(1000 + Math.random() * 9000);
+  document.getElementById('orderId').textContent = orderId;
+  document.getElementById('payMethod').textContent = selectedPayment === 'upi' ? 'by UPI (scan at door)' : 'by cash';
+  document.getElementById('checkoutForm').style.display = 'none';
+  document.getElementById('orderSuccess').style.display = 'block';
+}
+
+function clearCartAfterOrder() {
+  // Reset all qty controls
+  Object.keys(cart).forEach(k => {
+    const ab = document.getElementById('ab-' + k);
+    const qc = document.getElementById('qc-' + k);
+    const qd = document.getElementById('qd-' + k);
+    if (ab) ab.style.display = 'flex';
+    if (qc) qc.style.display = 'none';
+    if (qd) qd.textContent = '0';
+  });
+  cart = {};
+  updateCartUI();
+}
+
+function closePaymentModal(e) {
+  if (e.target === document.getElementById('paymentOverlay')) closePaymentModalDirect();
+}
+function closePaymentModalDirect() {
+  document.getElementById('paymentOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// ======= FLOATING FRUITS =======
+const fruits = ['🍊','🍋','🍓','🍇','🍉','🥭','🍍','🍌','🍎','🥝','🫐','🍑'];
+const container = document.getElementById('floatingFruits');
+fruits.forEach((f, i) => {
+  const el = document.createElement('div');
+  el.className = 'fruit'; el.textContent = f;
+  el.style.left = `${Math.random() * 100}%`;
+  el.style.animationDuration = `${8 + Math.random() * 12}s`;
+  el.style.animationDelay = `${Math.random() * 10}s`;
+  el.style.fontSize = `${1.5 + Math.random() * 2}rem`;
+  container.appendChild(el);
+});
+
+// ======= MARQUEE =======
+const galleryItems = [
+  {emoji:'🍊',label:'Fruit Juices'},{emoji:'🥤',label:'Mocktails'},{emoji:'🥛',label:'Shakes'},
+  {emoji:'🌿',label:'Health Blends'},{emoji:'🥗',label:'Salads'},{emoji:'🍕',label:'Pocket Pizza'},
+  {emoji:'🥪',label:'Sandwiches'},{emoji:'🍜',label:'Maggi'},{emoji:'🍟',label:'Fries'},
+  {emoji:'🍌',label:'Smoothies'},{emoji:'🍫',label:'Choco Shakes'},{emoji:'🥝',label:'Kiwi Juice'},
+];
+const track = document.getElementById('marqueeTrack');
+[...galleryItems, ...galleryItems].forEach(item => {
+  const card = document.createElement('div');
+  card.className = 'gallery-card';
+  card.innerHTML = `${item.emoji}<div class="gallery-card-label">${item.label}</div>`;
+  track.appendChild(card);
+});
+
+// ======= MENU TABS =======
+function showCategory(cat, btn) {
+  document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+  const el = document.getElementById('cat-' + cat);
+  if (el) el.classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+// ======= TOAST =======
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+// ======= DINE IN / TAKE AWAY MODALS =======
+const modalConfigs = {
+  dinein: {
+    title: 'Dine In Order', icon: '🍽️', subtitle: 'Order from your table',
+    fields: ['Name','Table Number','Phone'],
+    extras: `<div class="form-group"><label>Special Notes</label><textarea placeholder="Preferences or allergies?" rows="3" style="background:var(--cream);border:1px solid rgba(0,0,0,0.12);border-radius:12px;width:100%;padding:14px 18px;font-family:'DM Sans',sans-serif;font-size:0.95rem;outline:none;resize:vertical;color:var(--text)"></textarea></div>`
+  },
+  takeaway: {
+    title: 'Take Away Order', icon: '🛍️', subtitle: 'Order & pick up at your convenience',
+    fields: ['Name','Phone','Pickup Time'],
+    extras: `<div class="form-group"><label>What would you like?</label><textarea placeholder="List your items with quantity..." rows="3" style="background:var(--cream);border:1px solid rgba(0,0,0,0.12);border-radius:12px;width:100%;padding:14px 18px;font-family:'DM Sans',sans-serif;font-size:0.95rem;outline:none;resize:vertical;color:var(--text)"></textarea></div>`
+  },
+  reserve: {
+    title: 'Reserve a Table', icon: '🗓️', subtitle: 'Book your spot at Juice Factory',
+    fields: ['Name','Phone','Date & Time'],
+    extras: `<div class="form-group"><label>Number of Guests</label><select style="background:var(--cream);border:1px solid rgba(0,0,0,0.12);border-radius:12px;width:100%;padding:14px 18px;font-size:0.95rem;outline:none;font-family:'DM Sans',sans-serif;color:var(--text)"><option>2 guests</option><option>3-4 guests</option><option>5-8 guests</option><option>8+ guests</option></select></div>`
+  }
+};
+
+function openModal(type) {
+  const cfg = modalConfigs[type];
+  const fieldsHtml = cfg.fields.map(f => `
+    <div class="form-group">
+      <label>${f}</label>
+      <input type="text" placeholder="Enter ${f.toLowerCase()}">
+    </div>`).join('');
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">${cfg.icon} ${cfg.title}</div>
+        <div class="modal-subtitle">${cfg.subtitle}</div>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div id="modalFormWrap">
+      ${fieldsHtml}
+      ${cfg.extras}
+      <button class="submit-btn" onclick="submitModalOrder('${type}')">Confirm ${cfg.title} 🎉</button>
+    </div>
+    <div class="success-msg" id="modalSuccess">
+      <span class="success-icon">🎉</span>
+      <h3>Confirmed!</h3>
+      <p>Your ${cfg.title.toLowerCase()} request is received. We'll contact you shortly!</p>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function submitModalOrder(type) {
+  document.getElementById('modalFormWrap').style.display = 'none';
+  document.getElementById('modalSuccess').style.display = 'block';
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// ======= RESERVATION FORM =======
+function submitReservation() {
+  const name = document.getElementById('rName').value;
+  if (!name.trim()) { showToast('Please enter your name'); return; }
+  document.getElementById('reserveFormContent').style.display = 'none';
+  document.getElementById('reserveSuccess').style.display = 'block';
+}
+function submitContact() {
+  document.getElementById('contactFormContent').style.display = 'none';
+  document.getElementById('contactSuccess').style.display = 'block';
+}
+
+// ======= MOBILE MENU =======
+function toggleMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+}
+
+// ======= SCROLL REVEAL =======
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ======= NAVBAR SCROLL =======
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.background = window.scrollY > 60 ? 'rgba(15,26,15,0.98)' : 'rgba(15,26,15,0.95)';
+});
+
+// ======= MIN DATE =======
+const dateInput = document.getElementById('rDate');
+if (dateInput) { const today = new Date().toISOString().split('T')[0]; dateInput.min = today; dateInput.value = today; }
+
+// ======= INIT =======
+renderMenu();
+updateCartUI();
+</script>
+</body>
+</html>
